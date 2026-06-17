@@ -12,9 +12,9 @@ import google.generativeai as genai
 genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
 
 
-def get_gemini_response(input):
-    model = genai.GenerativeModel("gemini-pro")
-    response = model.generate_content(input)
+def get_gemini_response(prompt):
+    model = genai.GenerativeModel("gemini-2.5-flash")
+    response = model.generate_content(prompt)
     return response.text
 
 
